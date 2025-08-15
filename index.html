@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ============================= -->
+    <!-- META TAGS & PAGE CONFIGURATION -->
+    <!-- ============================= -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create stunning SVG animations with customizable timing and effects. Transform your static SVG files into dynamic, animated masterpieces with smooth color transitions.">
+    <meta name="author" content="BRIX Templates">
+    <meta name="keywords" content="SVG, animation, pixel animator, svg animator, animation generator">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <title>Pixel Animator by BRIX Templates</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Pixel Animator by BRIX Templates">
+    <meta property="og:description" content="Create stunning SVG animations with customizable timing and effects. Transform your static SVG files into dynamic, animated masterpieces with smooth color transitions.">
+    <meta property="og:image" content="featured-image.png">
+    <meta property="og:image:width" content="1230">
+    <meta property="og:image:height" content="687">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BRIX Templates">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pixel Animator by BRIX Templates">
+    <meta name="twitter:description" content="Create stunning SVG animations with customizable timing and effects. Transform your static SVG files into dynamic, animated masterpieces with smooth color transitions.">
+    <meta name="twitter:image" content="featured-image.png">
+    <meta name="twitter:image:alt" content="Pixel Animator - SVG Animation Tool">
+    
+    <!-- ============================= -->
+    <!-- EXTERNAL DEPENDENCIES -->
+    <!-- ============================= -->
+    <!-- Google Fonts: Inter Tight -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        /* ============================= */
+        /* RESET & BASE STYLES */
+        /* ============================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f9f9f9;
+            color: #1a1a1a;
+            font-size: 12px;
+            line-height: 1.6;
+            padding: 40px 40px 20px 40px;
+        }
+        
+        /* ============================= */
+        /* LAYOUT STRUCTURE */
+        /* ============================= */
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* Left sidebar (controls) | Right main area (canvas) */
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        
+        /* ============================= */
+        /* CARD COMPONENT */
+        /* ============================= */
+        .card {
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #e8e8e8;
+            padding: 20px;
+            transition: all 0.2s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            transform: translateY(-1px);
+        }
+        
+        .card-title {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #999;
+            margin-bottom: 16px;
+        }
+        
+        /* ============================= */
+        /* CONTROLS SECTION (LEFT SIDEBAR) */
+        /* ============================= */
+        .controls-grid {
+            display: grid;
+            gap: 24px;
+        }
+        
+        /* --- Animation Mode Section --- */
+        .mode-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        .mode-option {
+            /* Layout */
+            padding: 10px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            
+            /* Styling */
+            background: #f8f8f8;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            font-size: 11px;
+            text-align: center;
+            color: #666;
+            cursor: pointer;
+            
+            /* Animation */
+            position: relative;
+            overflow: hidden;
+            transition: all 0.15s ease;
+        }
+        
+        .mode-option i {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        /* Shimmer effect on hover */
+        .mode-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(26, 26, 26, 0.05), transparent);
+            transition: width 0.3s ease;
+        }
+        
+        .mode-option:hover {
+            background: #f0f0f0;
+            border-color: #e0e0e0;
+            transform: scale(1.02);
+        }
+        
+        .mode-option:hover::before {
+            width: 100%;
+        }
+        
+        .mode-option:active {
+            transform: scale(0.98);
+        }
+        
+        /* Selected state */
+        .mode-option.selected {
+            background: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+            animation: selectPulse 0.3s ease;
+        }
+        
+        @keyframes selectPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* --- Timing Controls Section --- */
+        .slider-item {
+            margin-bottom: 20px;
+        }
+        
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .slider-label {
+            font-size: 11px;
+            color: #666;
+        }
+        
+        .slider-input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .slider-input {
+            width: 65px;
+            padding: 4px 8px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 11px;
+            font-family: 'Inter Tight', sans-serif;
+            background: #fafafa;
+            transition: all 0.15s ease;
+        }
+        
+        .slider-input:hover {
+            border-color: #999;
+            background: white;
+        }
+        
+        .slider-input:focus {
+            outline: none;
+            border-color: #1a1a1a;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.05);
+        }
+        
+        .slider-unit {
+            font-size: 10px;
+            color: #999;
+        }
+        
+        /* Custom Range Slider Styling */
+        input[type="range"] {
+            width: 100%;
+            height: 4px;
+            background: #e8e8e8;
+            border-radius: 2px;
+            outline: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        
+        input[type="range"]:hover {
+            background: #d0d0d0;
+        }
+        
+        /* Slider Thumb */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            cursor: grab;
+            transition: all 0.15s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        input[type="range"]::-webkit-slider-thumb:active {
+            cursor: grabbing;
+            transform: scale(1.1);
+        }
+        
+        /* --- Color Sequence Section --- */
+        .color-sequence {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        
+        .color-card {
+            text-align: center;
+            padding: 12px 8px;
+            background: #f8f8f8;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            position: relative;
+        }
+        
+        .color-card:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+        
+        .color-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            border: 1px solid #e0e0e0;
+            transition: all 0.15s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        /* Hidden color input for native color picker */
+        .color-input-hidden {
+            position: absolute;
+            opacity: 0;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+        }
+        
+        /* Ripple effect on color circle */
+        .color-circle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+        
+        .color-card:hover .color-circle {
+            transform: scale(1.1);
+            border-color: #999;
+        }
+        
+        .color-card:hover .color-circle::after {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .color-name {
+            font-size: 9px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+        
+        .color-time-input {
+            width: 60px;
+            margin: 0 auto;
+            padding: 3px 6px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            font-family: 'Inter Tight', sans-serif;
+            text-align: center;
+            background: white;
+            transition: all 0.15s ease;
+        }
+        
+        .color-time-input:hover {
+            border-color: #999;
+        }
+        
+        .color-time-input:focus {
+            outline: none;
+            border-color: #1a1a1a;
+            box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.05);
+        }
+        
+        /* --- Loop Toggle Section --- */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .toggle-label {
+            font-size: 11px;
+            color: #666;
+            user-select: none;
+        }
+        
+        /* Custom Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            cursor: pointer;
+        }
+        
+        .toggle-switch input {
+            display: none;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #e0e0e0;
+            border-radius: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-slider::before {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* Toggle active state */
+        .toggle-switch input:checked + .toggle-slider {
+            background: #1a1a1a;
+        }
+        
+        .toggle-switch input:checked + .toggle-slider::before {
+            transform: translateX(20px);
+        }
+        
+        .toggle-switch:hover .toggle-slider::before {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        
+        /* ============================= */
+        /* CANVAS SECTION (RIGHT MAIN AREA) */
+        /* ============================= */
+        .canvas-card {
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        /* --- Status Bar (Top of Canvas) --- */
+        .canvas-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        /* Statistics Group */
+        .status-group {
+            display: flex;
+            gap: 24px;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+        
+        .status-label {
+            font-size: 10px;
+            color: #999;
+        }
+        
+        .status-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        /* Progress Bar Group */
+        .progress-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .progress-bar {
+            width: 200px;
+            height: 4px;
+            background: #f0f0f0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1a1a1a 0%, #666 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-percentage {
+            font-size: 11px;
+            font-weight: 600;
+            color: #1a1a1a;
+            min-width: 40px;
+            text-align: right;
+        }
+        
+        /* --- Canvas Main Area --- */
+        .canvas-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-bottom: 40px; /* Offset upload area slightly upward */
+        }
+        
+        /* Upload/Drop Zone */
+        .upload-area {
+            width: 320px;
+            height: 320px;
+            border: 2px dashed #d0d0d0;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #fcfcfc;
+        }
+        
+        .upload-area:hover {
+            border-color: #999;
+            background: #f8f8f8;
+        }
+        
+        .upload-icon {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 12px;
+            opacity: 0.2;
+            transition: all 0.2s ease;
+        }
+        
+        .upload-area:hover .upload-icon {
+            opacity: 0.3;
+            transform: translateY(-2px);
+        }
+        
+        .upload-title {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        
+        .upload-subtitle {
+            font-size: 10px;
+            color: #999;
+        }
+        
+        /* --- Floating Action Buttons (Bottom Right) --- */
+        .action-buttons {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            /* Layout */
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            
+            /* Styling */
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 11px;
+            color: #666;
+            cursor: pointer;
+            white-space: nowrap;
+            
+            /* Effects */
+            transition: all 0.15s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .action-btn:hover {
+            background: #f5f5f5;
+            border-color: #999;
+            color: #1a1a1a;
+            transform: translateX(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        /* Primary action button (Apply) */
+        .action-btn.primary {
+            background: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+        }
+        
+        .action-btn.primary:hover {
+            background: #333;
+            border-color: #333;
+        }
+        
+        .action-btn:active {
+            transform: translateX(-2px) scale(0.98);
+        }
+        
+        .action-btn svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+        
+        /* ============================= */
+        /* FOOTER STYLES */
+        /* ============================= */
+        .footer {
+            text-align: center;
+            padding: 0px 0;
+            margin-top: 40px;
+            font-size: 11px;
+            color: #999;
+        }
+        
+        .footer a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        .footer a:hover {
+            color: #1a1a1a;
+        }
+        
+        .tooltip-wrapper {
+            display: inline-block;
+            position: relative;
+            margin-left: 4px;
+        }
+        
+        .tooltip-trigger {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #e8e8e8;
+            color: #999;
+            font-size: 9px;
+            cursor: help;
+            transition: all 0.2s ease;
+        }
+        
+        .tooltip-trigger:hover {
+            background: #d0d0d0;
+            color: #666;
+        }
+        
+        .tooltip-content {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            background: #1a1a1a;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 10px;
+            line-height: 1.4;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            pointer-events: none;
+            z-index: 1000;
+            width: 280px;
+            text-align: center;
+        }
+        
+        .tooltip-wrapper:hover .tooltip-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(-12px);
+        }
+        
+        .tooltip-content::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 4px solid #1a1a1a;
+        }
+        
+        
+        .tooltip-content a {
+            color: #fff;
+            text-decoration: underline;
+        }
+        
+        .tooltip-content a:hover {
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================= -->
+    <!-- MAIN APPLICATION CONTAINER -->
+    <!-- ============================= -->
+    <div class="app-container">
+        <!-- Main Layout Grid -->
+        <div class="layout-grid">
+            
+            <!-- ============================= -->
+            <!-- LEFT SIDEBAR - CONTROLS -->
+            <!-- ============================= -->
+            <div class="controls-grid">
+                
+                <!-- Animation Mode Selection -->
+                <div class="card">
+                    <div class="card-title">Animation Mode</div>
+                    <div class="mode-grid">
+                        <div class="mode-option selected" data-mode="random">
+                            <i class="bi bi-shuffle"></i>
+                            <span>Random</span>
+                        </div>
+                        <div class="mode-option" data-mode="radial">
+                            <i class="bi bi-circle"></i>
+                            <span>Radial</span>
+                        </div>
+                        <div class="mode-option" data-mode="spiral">
+                            <i class="bi bi-tornado"></i>
+                            <span>Spiral</span>
+                        </div>
+                        <div class="mode-option" data-mode="wave">
+                            <i class="bi bi-water"></i>
+                            <span>Wave</span>
+                        </div>
+                        <div class="mode-option" data-mode="left-to-right">
+                            <i class="bi bi-arrow-right"></i>
+                            <span>Left to Right</span>
+                        </div>
+                        <div class="mode-option" data-mode="right-to-left">
+                            <i class="bi bi-arrow-left"></i>
+                            <span>Right to Left</span>
+                        </div>
+                        <div class="mode-option" data-mode="top-to-bottom">
+                            <i class="bi bi-arrow-down"></i>
+                            <span>Top to Bottom</span>
+                        </div>
+                        <div class="mode-option" data-mode="bottom-to-top">
+                            <i class="bi bi-arrow-up"></i>
+                            <span>Bottom to Top</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Timing Controls -->
+                <div class="card">
+                    <div class="card-title">Timing Controls</div>
+                    
+                    <!-- Element Delay Control -->
+                    <div class="slider-item">
+                        <div class="slider-header">
+                            <span class="slider-label">Element Delay</span>
+                            <div class="slider-input-group">
+                                <input 
+                                    type="number" 
+                                    class="slider-input" 
+                                    id="delayInput" 
+                                    value="50" 
+                                    min="10" 
+                                    max="500" 
+                                    step="10"
+                                    aria-label="Element delay in milliseconds"
+                                >
+                                <span class="slider-unit">ms</span>
+                            </div>
+                        </div>
+                        <input 
+                            type="range" 
+                            id="delaySlider" 
+                            min="10" 
+                            max="500" 
+                            value="50" 
+                            step="10"
+                            aria-label="Element delay slider"
+                        >
+                    </div>
+                    
+                    <!-- Animation Speed Control -->
+                    <div class="slider-item">
+                        <div class="slider-header">
+                            <span class="slider-label">Animation Speed</span>
+                            <div class="slider-input-group">
+                                <input 
+                                    type="number" 
+                                    class="slider-input" 
+                                    id="speedInput" 
+                                    value="1.0" 
+                                    min="0.1" 
+                                    max="3" 
+                                    step="0.1"
+                                    aria-label="Animation speed multiplier"
+                                >
+                                <span class="slider-unit">x</span>
+                            </div>
+                        </div>
+                        <input 
+                            type="range" 
+                            id="speedSlider" 
+                            min="0.1" 
+                            max="3" 
+                            value="1" 
+                            step="0.1"
+                            aria-label="Animation speed slider"
+                        >
+                    </div>
+                </div>
+                
+                <!-- Color Sequence Configuration -->
+                <div class="card">
+                    <div class="card-title">Color Sequence</div>
+                    <div class="color-sequence">
+                        
+                        <!-- Color Step 1 -->
+                        <div class="color-card" data-step="1">
+                            <div class="color-circle" style="background: #F3F3F3;" data-color="#F3F3F3">
+                                <input 
+                                    type="color" 
+                                    class="color-input-hidden" 
+                                    value="#F3F3F3"
+                                    aria-label="Start color"
+                                >
+                            </div>
+                            <div class="color-name">Start</div>
+                            <input 
+                                type="text" 
+                                class="color-time-input" 
+                                value="200ms"
+                                data-step="1"
+                                aria-label="Start color duration"
+                            >
+                        </div>
+                        
+                        <!-- Color Step 2 -->
+                        <div class="color-card" data-step="2">
+                            <div class="color-circle" style="background: #ABABAB;" data-color="#ABABAB">
+                                <input 
+                                    type="color" 
+                                    class="color-input-hidden" 
+                                    value="#ABABAB"
+                                    aria-label="Step 1 color"
+                                >
+                            </div>
+                            <div class="color-name">Step 1</div>
+                            <input 
+                                type="text" 
+                                class="color-time-input" 
+                                value="300ms"
+                                data-step="2"
+                                aria-label="Step 1 duration"
+                            >
+                        </div>
+                        
+                        <!-- Color Step 3 -->
+                        <div class="color-card" data-step="3">
+                            <div class="color-circle" style="background: #505050;" data-color="#505050">
+                                <input 
+                                    type="color" 
+                                    class="color-input-hidden" 
+                                    value="#505050"
+                                    aria-label="Step 2 color"
+                                >
+                            </div>
+                            <div class="color-name">Step 2</div>
+                            <input 
+                                type="text" 
+                                class="color-time-input" 
+                                value="400ms"
+                                data-step="3"
+                                aria-label="Step 2 duration"
+                            >
+                        </div>
+                        
+                        <!-- Color Step 4 (Final) -->
+                        <div class="color-card" data-step="4">
+                            <div class="color-circle" style="background: #000000;" data-color="#000000">
+                                <input 
+                                    type="color" 
+                                    class="color-input-hidden" 
+                                    value="#000000"
+                                    aria-label="Final color"
+                                >
+                            </div>
+                            <div class="color-name">Final</div>
+                            <input 
+                                type="text" 
+                                class="color-time-input" 
+                                value="600ms"
+                                data-step="4"
+                                aria-label="Final color duration"
+                            >
+                        </div>
+                    </div>
+                    
+                    <!-- Loop Toggle -->
+                    <div class="toggle-container">
+                        <label class="toggle-label" for="loopToggle">Enable loop</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="loopToggle" aria-label="Enable animation loop">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ============================= -->
+            <!-- RIGHT MAIN AREA - CANVAS -->
+            <!-- ============================= -->
+            <div class="card canvas-card">
+                
+                <!-- Status Bar -->
+                <div class="canvas-status">
+                    <!-- Statistics -->
+                    <div class="status-group">
+                        <div class="status-item">
+                            <span class="status-label">Elements:</span>
+                            <span class="status-value" id="elementCount">0</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Duration:</span>
+                            <span class="status-value" id="durationValue">0s</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Total:</span>
+                            <span class="status-value" id="totalValue">1.5s</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="progress-info">
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" id="progressFill"></div>
+                        </div>
+                        <span class="progress-percentage" id="progressPercentage">0%</span>
+                    </div>
+                </div>
+                
+                <!-- Canvas Main Area -->
+                <div class="canvas-main">
+                    <!-- SVG Upload/Drop Zone -->
+                    <div class="upload-area" id="uploadArea">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        <div class="upload-title">Drop SVG file</div>
+                        <div class="upload-subtitle">or click to browse</div>
+                        <input 
+                            type="file" 
+                            id="fileInput" 
+                            accept=".svg" 
+                            style="display: none;"
+                            aria-label="Upload SVG file"
+                        >
+                    </div>
+                    
+                    <!-- SVG Display Container (will be populated dynamically) -->
+                    <div id="svgContainer" style="display: none;"></div>
+                </div>
+                
+                <!-- Floating Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn primary" id="applyBtn" aria-label="Apply animation">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        <span>Apply</span>
+                    </button>
+                    <button class="action-btn" id="resetBtn" aria-label="Reset animation">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 4v6h6"></path>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                        </svg>
+                        <span>Reset</span>
+                    </button>
+                    <button class="action-btn" id="exportBtn" aria-label="Export animated SVG">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Export</span>
+                    </button>
+                    <button class="action-btn" id="reloadBtn" aria-label="Reload SVG">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                        <span>Reload</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            Built with &lt;3 by <a href="https://brixtemplates.com" target="_blank" rel="noopener noreferrer">BRIX Templates</a>
+            <span class="tooltip-wrapper">
+                <span class="tooltip-trigger">?</span>
+                <div class="tooltip-content">
+                    Want some other custom animations for your site? Get in touch with our Webflow Agency.
+                </div>
+            </span>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * ===========================
+         * PIXEL ANIMATOR APPLICATION
+         * ===========================
+         * Main JavaScript module for handling SVG animation functionality
+         */
+        
+        // ===========================
+        // APPLICATION STATE
+        // ===========================
+        const AppState = {
+            currentSVG: null,           // Currently loaded SVG content
+            currentFileName: null,      // Store the original filename
+            animationMode: 'random',    // Current animation mode
+            isAnimating: false,         // Animation status flag
+            animationTimeouts: [],      // Store timeout IDs for cleanup
+            svgElements: [],            // Cached SVG elements for animation
+            
+            // Animation settings
+            settings: {
+                elementDelay: 50,       // Delay between element animations (ms)
+                animationSpeed: 1.0,    // Speed multiplier
+                loopEnabled: false,     // Loop animation flag
+                colors: [],             // Color sequence array
+                durations: []           // Duration for each color step (ms)
+            }
+        };
+        
+        // ===========================
+        // DOM ELEMENT REFERENCES
+        // ===========================
+        const DOMElements = {
+            // Sliders and inputs
+            delaySlider: document.getElementById('delaySlider'),
+            delayInput: document.getElementById('delayInput'),
+            speedSlider: document.getElementById('speedSlider'),
+            speedInput: document.getElementById('speedInput'),
+            
+            // Progress elements
+            progressFill: document.getElementById('progressFill'),
+            progressPercentage: document.getElementById('progressPercentage'),
+            
+            // Status elements
+            elementCount: document.getElementById('elementCount'),
+            durationValue: document.getElementById('durationValue'),
+            totalValue: document.getElementById('totalValue'),
+            
+            // Canvas elements
+            canvasCard: document.querySelector('.canvas-card'),
+            uploadArea: document.getElementById('uploadArea'),
+            svgContainer: document.getElementById('svgContainer'),
+            fileInput: document.getElementById('fileInput'),
+            
+            // Action buttons
+            applyBtn: document.getElementById('applyBtn'),
+            resetBtn: document.getElementById('resetBtn'),
+            exportBtn: document.getElementById('exportBtn'),
+            reloadBtn: document.getElementById('reloadBtn'),
+            
+            // Toggle
+            loopToggle: document.getElementById('loopToggle')
+        };
+        
+        // ===========================
+        // INITIALIZATION
+        // ===========================
+        
+        /**
+         * Initialize the application when DOM is ready
+         */
+        function initializeApp() {
+            setupSliderSync();
+            setupModeSelection();
+            setupColorPickers();
+            setupProgressAnimation();
+            setupFileUpload();
+            setupActionButtons();
+            updateColorSettings();
+        }
+        
+        // ===========================
+        // SLIDER SYNCHRONIZATION
+        // ===========================
+        
+        /**
+         * Setup two-way binding between sliders and number inputs
+         */
+        function setupSliderSync() {
+            // Element Delay synchronization
+            DOMElements.delaySlider.addEventListener('input', (e) => {
+                DOMElements.delayInput.value = e.target.value;
+                AppState.settings.elementDelay = parseInt(e.target.value);
+            });
+            
+            DOMElements.delayInput.addEventListener('input', (e) => {
+                DOMElements.delaySlider.value = e.target.value;
+                AppState.settings.elementDelay = parseInt(e.target.value);
+            });
+            
+            // Animation Speed synchronization
+            DOMElements.speedSlider.addEventListener('input', (e) => {
+                DOMElements.speedInput.value = e.target.value;
+                AppState.settings.animationSpeed = parseFloat(e.target.value);
+            });
+            
+            DOMElements.speedInput.addEventListener('input', (e) => {
+                DOMElements.speedSlider.value = e.target.value;
+                AppState.settings.animationSpeed = parseFloat(e.target.value);
+            });
+        }
+        
+        // ===========================
+        // ANIMATION MODE SELECTION
+        // ===========================
+        
+        /**
+         * Handle animation mode selection
+         */
+        function setupModeSelection() {
+            document.querySelectorAll('.mode-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    document.querySelectorAll('.mode-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Update application state
+                    AppState.animationMode = this.dataset.mode;
+                });
+            });
+        }
+        
+        // ===========================
+        // COLOR PICKER FUNCTIONALITY
+        // ===========================
+        
+        /**
+         * Setup color picker interactions
+         */
+        function setupColorPickers() {
+            document.querySelectorAll('.color-circle').forEach(circle => {
+                const input = circle.querySelector('.color-input-hidden');
+                
+                // Open color picker on circle click
+                circle.addEventListener('click', () => {
+                    input.click();
+                });
+                
+                // Update color when changed
+                input.addEventListener('change', (e) => {
+                    circle.style.background = e.target.value;
+                    circle.dataset.color = e.target.value;
+                    updateColorSettings();
+                });
+            });
+            
+            // Handle duration input changes
+            document.querySelectorAll('.color-time-input').forEach(input => {
+                input.addEventListener('change', updateColorSettings);
+            });
+        }
+        
+        /**
+         * Update color settings in application state
+         */
+        function updateColorSettings() {
+            AppState.settings.colors = [];
+            AppState.settings.durations = [];
+            
+            document.querySelectorAll('.color-circle').forEach(circle => {
+                AppState.settings.colors.push(circle.dataset.color);
+            });
+            
+            document.querySelectorAll('.color-time-input').forEach(input => {
+                // Parse duration value (remove 'ms' if present)
+                const value = parseInt(input.value.replace('ms', ''));
+                AppState.settings.durations.push(value);
+            });
+        }
+        
+        // ===========================
+        // PROGRESS BAR ANIMATION
+        // ===========================
+        
+        /**
+         * Setup progress bar animation
+         */
+        function setupProgressAnimation() {
+            // Progress bar is now controlled only by actual animation
+            // No demo hover effects
+        }
+        
+        // ===========================
+        // FILE UPLOAD HANDLING
+        // ===========================
+        
+        /**
+         * Setup file upload functionality
+         */
+        function setupFileUpload() {
+            // Click to upload
+            DOMElements.uploadArea.addEventListener('click', () => {
+                DOMElements.fileInput.click();
+            });
+            
+            // File input change
+            DOMElements.fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file && file.type === 'image/svg+xml') {
+                    handleFileUpload(file);
+                }
+            });
+            
+            // Drag and drop
+            DOMElements.uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                DOMElements.uploadArea.style.borderColor = '#666';
+            });
+            
+            DOMElements.uploadArea.addEventListener('dragleave', () => {
+                DOMElements.uploadArea.style.borderColor = '#d0d0d0';
+            });
+            
+            DOMElements.uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                DOMElements.uploadArea.style.borderColor = '#d0d0d0';
+                
+                const file = e.dataTransfer.files[0];
+                if (file && file.type === 'image/svg+xml') {
+                    handleFileUpload(file);
+                }
+            });
+        }
+        
+        /**
+         * Process uploaded SVG file
+         * @param {File} file - The uploaded SVG file
+         */
+        function handleFileUpload(file) {
+            const reader = new FileReader();
+            
+            // Store the filename without extension
+            const filename = file.name.replace(/\.svg$/i, '');
+            AppState.currentFileName = filename;
+            
+            reader.onload = function(e) {
+                AppState.currentSVG = e.target.result;
+                loadSVG(e.target.result);
+            };
+            
+            reader.readAsText(file);
+        }
+        
+        /**
+         * Load SVG into the canvas
+         * @param {string} svgContent - SVG file content
+         */
+        function loadSVG(svgContent) {
+            // Hide upload area, show SVG container
+            DOMElements.uploadArea.style.display = 'none';
+            DOMElements.svgContainer.style.display = 'block';
+            DOMElements.svgContainer.innerHTML = svgContent;
+            
+            // Parse SVG elements
+            const svg = DOMElements.svgContainer.querySelector('svg');
+            if (svg) {
+                // Store original colors for all elements
+                svg.querySelectorAll('rect, circle, path, polygon, ellipse').forEach(element => {
+                    const fill = element.getAttribute('fill') || '#ABABAB';
+                    const stroke = element.getAttribute('stroke') || 'none';
+                    
+                    element.setAttribute('data-original-fill', fill);
+                    element.setAttribute('data-original-stroke', stroke);
+                });
+                
+                // Get all animatable elements
+                AppState.svgElements = svg.querySelectorAll('rect, circle, path, polygon, ellipse');
+                updateStatus();
+                
+                // Auto-apply animation if elements found
+                if (AppState.svgElements.length > 0) {
+                    setTimeout(() => applyAnimation(), 100);
+                }
+            }
+        }
+        
+        /**
+         * Update status display
+         */
+        function updateStatus() {
+            const elementCount = AppState.svgElements.length;
+            const totalDuration = calculateTotalDuration();
+            
+            DOMElements.elementCount.textContent = elementCount;
+            DOMElements.durationValue.textContent = `${(totalDuration / 1000).toFixed(1)}s`;
+            DOMElements.totalValue.textContent = `${(totalDuration / 1000).toFixed(1)}s`;
+        }
+        
+        /**
+         * Calculate total animation duration
+         * @returns {number} Total duration in milliseconds
+         */
+        function calculateTotalDuration() {
+            const elementCount = AppState.svgElements.length;
+            const totalColorDuration = AppState.settings.durations.reduce((sum, d) => sum + d, 0);
+            const totalDelay = elementCount * AppState.settings.elementDelay;
+            
+            return (totalDelay + totalColorDuration) / AppState.settings.animationSpeed;
+        }
+        
+        // ===========================
+        // ACTION BUTTON HANDLERS
+        // ===========================
+        
+        /**
+         * Setup action button event listeners
+         */
+        function setupActionButtons() {
+            DOMElements.applyBtn.addEventListener('click', applyAnimation);
+            DOMElements.resetBtn.addEventListener('click', resetAnimation);
+            DOMElements.exportBtn.addEventListener('click', exportAnimation);
+            DOMElements.reloadBtn.addEventListener('click', reloadSVG);
+            
+            // Loop toggle functionality
+            DOMElements.loopToggle.addEventListener('change', (e) => {
+                AppState.settings.loopEnabled = e.target.checked;
+                // If animation is running and loop is turned on, it will take effect on next cycle
+                // If loop is turned off, animation will stop after current cycle
+            });
+        }
+        
+        /**
+         * Apply animation to SVG elements
+         */
+        function applyAnimation() {
+            if (!AppState.currentSVG) return;
+            
+            // Clear previous animations
+            stopAnimation();
+            
+            const svgElement = DOMElements.svgContainer.querySelector('svg');
+            if (!svgElement) return;
+            
+            // Remove existing animations
+            svgElement.querySelectorAll('animate').forEach(anim => anim.remove());
+            
+            // Get all animatable elements (not just rectangles)
+            const elements = svgElement.querySelectorAll('rect, circle, path, polygon, ellipse');
+            if (elements.length === 0) return;
+            
+            // Store in AppState for other functions
+            AppState.svgElements = elements;
+            
+            // Get SVG dimensions
+            const viewBox = svgElement.getAttribute('viewBox');
+            let svgWidth = 400, svgHeight = 400;
+            if (viewBox) {
+                const parts = viewBox.split(' ');
+                svgWidth = parseFloat(parts[2]) || svgWidth;
+                svgHeight = parseFloat(parts[3]) || svgHeight;
+            } else {
+                // Fallback to getBBox if no viewBox
+                try {
+                    const bbox = svgElement.getBBox();
+                    svgWidth = bbox.width || svgWidth;
+                    svgHeight = bbox.height || svgHeight;
+                } catch (e) {
+                    // Use default if getBBox fails
+                }
+            }
+            
+            // Get current settings from AppState
+            const mode = AppState.animationMode;
+            const elementDelay = AppState.settings.elementDelay;
+            const speedMultiplier = AppState.settings.animationSpeed;
+            const colors = AppState.settings.colors;
+            const durations = AppState.settings.durations;
+            const loopEnabled = AppState.settings.loopEnabled;
+            
+            // Sort elements based on mode
+            const sortedElements = sortElements(elements, mode, svgWidth, svgHeight);
+            
+            // Calculate timings
+            const adjustedElementDelay = elementDelay / speedMultiplier;
+            const adjustedDurations = durations.map(d => d / speedMultiplier);
+            const totalColorDuration = adjustedDurations.reduce((sum, d) => sum + d, 0);
+            const totalAnimationTime = (sortedElements.length * adjustedElementDelay) + totalColorDuration;
+            
+            // Update status display
+            DOMElements.elementCount.textContent = sortedElements.length;
+            DOMElements.durationValue.textContent = `${(totalAnimationTime / 1000).toFixed(1)}s`;
+            DOMElements.totalValue.textContent = `${(totalAnimationTime / 1000).toFixed(1)}s`;
+            
+            // Function to run one cycle of animation
+            function runAnimationCycle(reverse = false) {
+                if (!AppState.isAnimating) return;
+                
+                // Reset progress for this cycle
+                DOMElements.progressFill.style.width = '0%';
+                DOMElements.progressPercentage.textContent = '0%';
+                
+                let completedElements = 0;
+                const elementsToAnimate = reverse ? [...sortedElements].reverse() : sortedElements;
+                const colorsToUse = reverse ? [...colors].reverse() : colors;
+                const durationsToUse = reverse ? [...adjustedDurations].reverse() : adjustedDurations;
+                
+                // Apply animation to each element
+                elementsToAnimate.forEach((element, index) => {
+                    const startDelay = index * adjustedElementDelay;
+                    
+                    // Animate through colors with individual durations
+                    let currentDelay = startDelay;
+                    colorsToUse.forEach((color, colorIndex) => {
+                        const timeout = setTimeout(() => {
+                            if (!AppState.isAnimating) return;
+                            
+                            // Apply color to fill or stroke depending on element
+                            if (element.getAttribute('fill') && element.getAttribute('fill') !== 'none') {
+                                element.setAttribute('fill', color);
+                            }
+                            if (element.getAttribute('stroke') && element.getAttribute('stroke') !== 'none') {
+                                element.setAttribute('stroke', color);
+                            }
+                            
+                            // Update progress on final color
+                            if (colorIndex === colorsToUse.length - 1) {
+                                completedElements++;
+                                const progress = (completedElements / elementsToAnimate.length) * 100;
+                                DOMElements.progressFill.style.width = `${progress}%`;
+                                DOMElements.progressPercentage.textContent = `${Math.round(progress)}%`;
+                                
+                                // Check if animation cycle is complete
+                                if (completedElements === elementsToAnimate.length) {
+                                    if (loopEnabled && AppState.isAnimating) {
+                                        // Wait a bit before starting the reverse animation
+                                        const loopTimeout = setTimeout(() => {
+                                            if (AppState.isAnimating) {
+                                                runAnimationCycle(!reverse);
+                                            }
+                                        }, 500); // 500ms pause between cycles
+                                        AppState.animationTimeouts.push(loopTimeout);
+                                    } else if (!loopEnabled) {
+                                        AppState.isAnimating = false;
+                                    }
+                                }
+                            }
+                        }, currentDelay);
+                        
+                        AppState.animationTimeouts.push(timeout);
+                        
+                        // Add duration for this color to move to next
+                        if (colorIndex < colorsToUse.length - 1) {
+                            currentDelay += durationsToUse[colorIndex];
+                        }
+                    });
+                });
+            }
+            
+            // Start animation
+            AppState.isAnimating = true;
+            runAnimationCycle(false);
+        }
+        
+        /**
+         * Reset animation to original state
+         */
+        function resetAnimation() {
+            // Stop any running animation
+            stopAnimation();
+            
+            // Reset all elements to original colors
+            const svgElement = DOMElements.svgContainer.querySelector('svg');
+            if (svgElement) {
+                svgElement.querySelectorAll('rect, circle, path, polygon, ellipse').forEach(element => {
+                    const originalFill = element.getAttribute('data-original-fill');
+                    const originalStroke = element.getAttribute('data-original-stroke');
+                    
+                    if (originalFill) {
+                        element.setAttribute('fill', originalFill);
+                    }
+                    if (originalStroke && originalStroke !== 'none') {
+                        element.setAttribute('stroke', originalStroke);
+                    }
+                });
+            }
+        }
+        
+        /**
+         * Export animated SVG file
+         */
+        function exportAnimation() {
+            const svgElement = DOMElements.svgContainer.querySelector('svg');
+            if (!svgElement) return;
+            
+            // Clone SVG for export
+            const exportSVG = svgElement.cloneNode(true);
+            
+            // Clean up any existing animations
+            exportSVG.querySelectorAll('animate').forEach(anim => anim.remove());
+            
+            // Get settings
+            const mode = AppState.animationMode;
+            const elementDelay = AppState.settings.elementDelay;
+            const speedMultiplier = AppState.settings.animationSpeed;
+            const colors = AppState.settings.colors;
+            const durations = AppState.settings.durations;
+            const loopEnabled = AppState.settings.loopEnabled;
+            
+            // Get SVG dimensions from the LIVE SVG element (not the clone)
+            const viewBox = svgElement.getAttribute('viewBox');
+            let svgWidth = 400, svgHeight = 400;
+            if (viewBox) {
+                const parts = viewBox.split(' ');
+                svgWidth = parseFloat(parts[2]) || svgWidth;
+                svgHeight = parseFloat(parts[3]) || svgHeight;
+            } else {
+                // Fallback to getBBox if no viewBox
+                try {
+                    const bbox = svgElement.getBBox();
+                    svgWidth = bbox.width || svgWidth;
+                    svgHeight = bbox.height || svgHeight;
+                } catch (e) {
+                    // Use default if getBBox fails
+                }
+            }
+            
+            // CRITICAL FIX: Sort LIVE DOM elements (not cloned) to get correct geometry
+            const liveElements = svgElement.querySelectorAll('rect, circle, path, polygon, ellipse');
+            const sortedLiveElements = sortElements(liveElements, mode, svgWidth, svgHeight);
+            
+            // Now get the corresponding cloned elements in the same order
+            const clonedElements = exportSVG.querySelectorAll('rect, circle, path, polygon, ellipse');
+            const sortedElements = [];
+            
+            // Map the sorted order from live elements to cloned elements
+            sortedLiveElements.forEach(liveElement => {
+                // Find the corresponding cloned element by matching attributes
+                const index = Array.from(liveElements).indexOf(liveElement);
+                if (index >= 0 && index < clonedElements.length) {
+                    sortedElements.push(clonedElements[index]);
+                }
+            });
+            
+            const adjustedElementDelay = elementDelay / speedMultiplier;
+            const adjustedDurations = durations.map(d => d / speedMultiplier);
+            const totalColorDuration = adjustedDurations.reduce((sum, d) => sum + d, 0);
+            
+            // Calculate total duration (double for ping-pong loop)
+            const singleCycleDuration = (sortedElements.length * adjustedElementDelay + totalColorDuration) / 1000;
+            const totalDuration = loopEnabled ? singleCycleDuration * 2 : singleCycleDuration;
+            
+            sortedElements.forEach((element, index) => {
+                const animate = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+                
+                // Determine animation attribute
+                const hasFill = element.getAttribute('fill') && element.getAttribute('fill') !== 'none';
+                const hasStroke = element.getAttribute('stroke') && element.getAttribute('stroke') !== 'none';
+                const attributeName = hasFill ? 'fill' : 'stroke';
+                
+                // Get original color (ensure it exists)
+                let originalColor = element.getAttribute(`data-original-${attributeName}`);
+                if (!originalColor) {
+                    originalColor = element.getAttribute(attributeName) || '#ABABAB';
+                    element.setAttribute(`data-original-${attributeName}`, originalColor);
+                }
+                
+                animate.setAttribute('attributeName', attributeName);
+                animate.setAttribute('dur', `${totalDuration}s`);
+                animate.setAttribute('repeatCount', loopEnabled ? 'indefinite' : '1');
+                animate.setAttribute('fill', 'freeze');
+                
+                const keyTimes = [];
+                const values = [];
+                
+                if (loopEnabled) {
+                    // Create ping-pong animation keyframes
+                    const forwardStartTime = (index * adjustedElementDelay) / 1000 / totalDuration;
+                    const reverseStartTime = 0.5 + ((sortedElements.length - 1 - index) * adjustedElementDelay) / 1000 / totalDuration;
+                    
+                    // Initial state (0% of animation)
+                    keyTimes.push('0');
+                    values.push(originalColor);
+                    
+                    // Hold original color until forward animation starts
+                    if (forwardStartTime > 0) {
+                        keyTimes.push(forwardStartTime.toFixed(4));
+                        values.push(originalColor);
+                    }
+                    
+                    // Forward color transitions
+                    let currentTime = forwardStartTime;
+                    colors.forEach((color, colorIndex) => {
+                        currentTime += (adjustedDurations[colorIndex] / 1000) / totalDuration;
+                        if (currentTime < 0.5) {
+                            keyTimes.push(currentTime.toFixed(4));
+                            values.push(color);
+                        }
+                    });
+                    
+                    // Hold final color until reverse starts (50% mark)
+                    keyTimes.push('0.5');
+                    values.push(colors[colors.length - 1]);
+                    
+                    // Hold final color until this element's reverse animation starts
+                    if (reverseStartTime > 0.5) {
+                        keyTimes.push(reverseStartTime.toFixed(4));
+                        values.push(colors[colors.length - 1]);
+                    }
+                    
+                    // Reverse color transitions
+                    currentTime = reverseStartTime;
+                    [...colors].reverse().forEach((color, colorIndex) => {
+                        currentTime += (adjustedDurations[adjustedDurations.length - 1 - colorIndex] / 1000) / totalDuration;
+                        if (currentTime <= 1) {
+                            keyTimes.push(currentTime.toFixed(4));
+                            values.push(color);
+                        }
+                    });
+                    
+                    // End at original color (100% of animation)
+                    keyTimes.push('1');
+                    values.push(originalColor);
+                    
+                } else {
+                    // Non-looping animation (forward only)
+                    const startTime = (index * adjustedElementDelay) / 1000 / totalDuration;
+                    
+                    // Initial state
+                    keyTimes.push('0');
+                    values.push(originalColor);
+                    
+                    // Hold original color until animation starts
+                    if (startTime > 0) {
+                        keyTimes.push(startTime.toFixed(4));
+                        values.push(originalColor);
+                    }
+                    
+                    // Color transitions with correct duration mapping
+                    let currentTime = startTime;
+                    colors.forEach((color, colorIndex) => {
+                        currentTime += (adjustedDurations[colorIndex] / 1000) / totalDuration;
+                        if (currentTime <= 1) {
+                            keyTimes.push(currentTime.toFixed(4));
+                            values.push(color);
+                        }
+                    });
+                    
+                    // Hold final state
+                    keyTimes.push('1');
+                    values.push(colors[colors.length - 1]);
+                }
+                
+                animate.setAttribute('keyTimes', keyTimes.join(';'));
+                animate.setAttribute('values', values.join(';'));
+                
+                element.appendChild(animate);
+            });
+            
+            // Add animation trigger style for visual feedback
+            const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+                svg { animation: fadeIn 0.3s ease-in; }
+            `;
+            exportSVG.insertBefore(style, exportSVG.firstChild);
+            
+            // Export the SVG
+            const serializer = new XMLSerializer();
+            const svgString = serializer.serializeToString(exportSVG);
+            
+            const blob = new Blob([svgString], { type: 'image/svg+xml' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            
+            // Create filename: originalname-animationtype.svg
+            const originalName = AppState.currentFileName || 'animation';
+            const animationType = AppState.animationMode;
+            link.download = `${originalName}-${animationType}.svg`;
+            
+            link.click();
+            
+            URL.revokeObjectURL(link.href);
+        }
+        
+        /**
+         * Reload the current SVG
+         */
+        function reloadSVG() {
+            if (AppState.currentSVG) {
+                loadSVG(AppState.currentSVG);
+                resetAnimation();
+            }
+        }
+        
+        // ===========================
+        // CORE ANIMATION ALGORITHMS
+        // ===========================
+        
+        /**
+         * Fisher-Yates shuffle algorithm
+         */
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+        
+        /**
+         * Calculate distance from center
+         */
+        function getDistanceFromCenter(element, svgWidth, svgHeight) {
+            const bbox = element.getBBox ? element.getBBox() : {
+                x: parseFloat(element.getAttribute('x')) || 0,
+                y: parseFloat(element.getAttribute('y')) || 0,
+                width: parseFloat(element.getAttribute('width')) || 0,
+                height: parseFloat(element.getAttribute('height')) || 0
+            };
+            
+            const centerX = bbox.x + bbox.width / 2;
+            const centerY = bbox.y + bbox.height / 2;
+            const svgCenterX = svgWidth / 2;
+            const svgCenterY = svgHeight / 2;
+            
+            return Math.sqrt(
+                Math.pow(centerX - svgCenterX, 2) + 
+                Math.pow(centerY - svgCenterY, 2)
+            );
+        }
+        
+        /**
+         * Get angle from center for spiral
+         */
+        function getAngleFromCenter(element, svgWidth, svgHeight) {
+            const bbox = element.getBBox ? element.getBBox() : {
+                x: parseFloat(element.getAttribute('x')) || 0,
+                y: parseFloat(element.getAttribute('y')) || 0,
+                width: parseFloat(element.getAttribute('width')) || 0,
+                height: parseFloat(element.getAttribute('height')) || 0
+            };
+            
+            const centerX = bbox.x + bbox.width / 2;
+            const centerY = bbox.y + bbox.height / 2;
+            const svgCenterX = svgWidth / 2;
+            const svgCenterY = svgHeight / 2;
+            
+            return Math.atan2(centerY - svgCenterY, centerX - svgCenterX);
+        }
+        
+        /**
+         * Sort elements based on animation mode
+         */
+        function sortElements(elements, mode, svgWidth, svgHeight) {
+            const elementArray = Array.from(elements);
+            
+            switch(mode) {
+                case 'random':
+                    return shuffleArray(elementArray);
+                
+                case 'radial':
+                    return elementArray.sort((a, b) => 
+                        getDistanceFromCenter(a, svgWidth, svgHeight) - 
+                        getDistanceFromCenter(b, svgWidth, svgHeight)
+                    );
+                
+                case 'spiral':
+                    return elementArray.sort((a, b) => {
+                        const distA = getDistanceFromCenter(a, svgWidth, svgHeight);
+                        const distB = getDistanceFromCenter(b, svgWidth, svgHeight);
+                        const angleA = getAngleFromCenter(a, svgWidth, svgHeight);
+                        const angleB = getAngleFromCenter(b, svgWidth, svgHeight);
+                        const spiralA = distA / 100 + angleA;
+                        const spiralB = distB / 100 + angleB;
+                        return spiralA - spiralB;
+                    });
+                
+                case 'wave':
+                    return elementArray.sort((a, b) => {
+                        const bboxA = a.getBBox ? a.getBBox() : {
+                            x: parseFloat(a.getAttribute('x')) || 0,
+                            y: parseFloat(a.getAttribute('y')) || 0
+                        };
+                        const bboxB = b.getBBox ? b.getBBox() : {
+                            x: parseFloat(b.getAttribute('x')) || 0,
+                            y: parseFloat(b.getAttribute('y')) || 0
+                        };
+                        return (bboxA.x + bboxA.y) - (bboxB.x + bboxB.y);
+                    });
+                
+                case 'left-to-right':
+                    return elementArray.sort((a, b) => {
+                        const xA = a.getBBox ? a.getBBox().x : (parseFloat(a.getAttribute('x')) || 0);
+                        const xB = b.getBBox ? b.getBBox().x : (parseFloat(b.getAttribute('x')) || 0);
+                        return xA - xB;
+                    });
+                
+                case 'right-to-left':
+                    return elementArray.sort((a, b) => {
+                        const xA = a.getBBox ? a.getBBox().x : (parseFloat(a.getAttribute('x')) || 0);
+                        const xB = b.getBBox ? b.getBBox().x : (parseFloat(b.getAttribute('x')) || 0);
+                        return xB - xA;
+                    });
+                
+                case 'top-to-bottom':
+                    return elementArray.sort((a, b) => {
+                        const yA = a.getBBox ? a.getBBox().y : (parseFloat(a.getAttribute('y')) || 0);
+                        const yB = b.getBBox ? b.getBBox().y : (parseFloat(b.getAttribute('y')) || 0);
+                        return yA - yB;
+                    });
+                
+                case 'bottom-to-top':
+                    return elementArray.sort((a, b) => {
+                        const yA = a.getBBox ? a.getBBox().y : (parseFloat(a.getAttribute('y')) || 0);
+                        const yB = b.getBBox ? b.getBBox().y : (parseFloat(b.getAttribute('y')) || 0);
+                        return yB - yA;
+                    });
+                
+                default:
+                    return elementArray;
+            }
+        }
+        
+        /**
+         * Stop animation helper
+         */
+        function stopAnimation() {
+            AppState.isAnimating = false;
+            AppState.animationTimeouts.forEach(timeout => clearTimeout(timeout));
+            AppState.animationTimeouts = [];
+            
+            // Reset progress indicators
+            DOMElements.progressFill.style.width = '0%';
+            DOMElements.progressPercentage.textContent = '0%';
+        }
+        
+        // ===========================
+        // UTILITY FUNCTIONS
+        // ===========================
+        
+        /**
+         * Debounce function to limit rapid function calls
+         * @param {Function} func - Function to debounce
+         * @param {number} wait - Wait time in milliseconds
+         * @returns {Function} Debounced function
+         */
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+        
+        /**
+         * Format time in milliseconds to readable string
+         * @param {number} ms - Time in milliseconds
+         * @returns {string} Formatted time string
+         */
+        function formatTime(ms) {
+            if (ms < 1000) {
+                return `${ms}ms`;
+            }
+            return `${(ms / 1000).toFixed(1)}s`;
+        }
+        
+        // ===========================
+        // INITIALIZE ON DOM READY
+        // ===========================
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeApp);
+        } else {
+            initializeApp();
+        }
+    </script>
+</body>
+</html>
